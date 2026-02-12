@@ -1279,3 +1279,17 @@ if __name__ == "__main__":
     
     # Run MCP server
     mcp.run() 
+def mcp_main():
+    """Main entry point for MCP server"""
+    if os.path.exists(CURRENT_DOC_FILE):
+        try:
+            os.remove(CURRENT_DOC_FILE)
+            logger.info("Removed existing state file for clean startup")
+        except Exception as e:
+            logger.error(f"Failed to remove existing state file: {e}")
+    
+    mcp.run()
+
+if __name__ == "__main__":
+    mcp_main()
+
